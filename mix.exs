@@ -25,7 +25,8 @@ defmodule ZebbraCredo.MixProject do
   defp deps do
     [
       {:credo, "~> 1.7"},
-      {:ex_doc, ">= 0.0.0", only: :dev, runtime: false}
+      {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false}
     ]
   end
 

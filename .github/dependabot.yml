@@ -1,0 +1,34 @@
+# `chore` keeps lockfile bumps out of release-please: mix.lock never ships to consumers.
+# No automatic rebase: comment `@dependabot rebase` on a PR that needs one.
+version: 2
+updates:
+  - package-ecosystem: "mix"
+    directory: "/"
+    cooldown:
+      default-days: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    schedule:
+      interval: "daily"
+      time: "04:55"
+      timezone: "Europe/Zurich"
+    rebase-strategy: "disabled"
+    groups:
+      patch-updates:
+        update-types: ["patch"]
+      security-updates:
+        applies-to: security-updates
+        update-types: ["patch", "minor"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    cooldown:
+      default-days: 5
+    commit-message:
+      prefix: "ci"
+    schedule:
+      interval: "weekly"
+      time: "21:05"
+      timezone: "Europe/Zurich"
+    rebase-strategy: "disabled"
