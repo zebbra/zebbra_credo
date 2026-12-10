@@ -13,8 +13,8 @@ defmodule ZebbraCredo.MixProject do
       deps: deps(),
       aliases: aliases(),
       dialyzer: [
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt",
+        plt_local_path: "priv/plts",
+        plt_core_path: "priv/plts",
         plt_add_apps: [:ex_unit, :mix]
       ],
       description: "zebbra's Credo checks for Elixir apps built on Ash and Phoenix",
