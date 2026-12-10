@@ -7,6 +7,7 @@ defmodule ZebbraCredo.AddChecks do
 
   @params [:app, :web, :repo, :except, :except_checks, :checks]
 
+  @impl true
   # Runs after the project config is merged, so `checks` has one shape whatever format the project used.
   def call(%Execution{checks: %{enabled: enabled} = checks} = exec, _opts) do
     params =
