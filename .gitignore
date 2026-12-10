@@ -9,4 +9,4 @@ zebbra_credo-*.tar
 
 # Local planning docs (superpowers)
 /docs/superpowers/
-/test/reports/
+test/reports/*.xml
