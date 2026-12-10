@@ -10,3 +10,5 @@ zebbra_credo-*.tar
 # Local planning docs (superpowers)
 /docs/superpowers/
 test/reports/*.xml
+/priv/plts/*.plt
+/priv/plts/*.plt.hash

@@ -42,6 +42,7 @@ jobs:
           path: |
             deps
             _build
+            priv/plts
           key: ${{ runner.os }}-mix-${{ hashFiles('.tool-versions') }}-${{ hashFiles('mix.lock') }}
           restore-keys: |
             ${{ runner.os }}-mix-${{ hashFiles('.tool-versions') }}-
@@ -53,6 +54,9 @@ jobs:
       # Compiles only the deps the cache lacks; `deps.compile` rebuilds every one.
       - name: Compile dependencies
         run: mix deps.loadpaths
+
+      - name: Build PLTs
+        run: mix dialyzer --plt
 
       # A cache restored from an older mix.lock still holds the dependencies removed since.
       - name: Drop unused dependencies
@@ -66,9 +70,13 @@ jobs:
           path: |
             deps
             _build
+            priv/plts
           key: ${{ runner.os }}-mix-${{ hashFiles('.tool-versions') }}-${{ hashFiles('mix.lock') }}
 
       - run: mix lint
+
+      - name: Dialyzer
+        run: mix dialyzer --format github
 
       - run: mix test
 
