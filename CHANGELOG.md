@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/zebbra/zebbra_credo/compare/v1.2.0...v1.2.1) (2026-12-10)
+
+
+### Miscellaneous
+
+* mark AddChecks.call/2 as a Credo task callback ([#5](https://github.com/zebbra/zebbra_credo/issues/5)) ([5a46eb3](https://github.com/zebbra/zebbra_credo/commit/5a46eb3a7c188ef0b3063157d4affa0c63ae9a96))
+
 ## [1.2.0](https://github.com/zebbra/zebbra_credo/compare/v1.1.0...v1.2.0) (2026-11-26)
 
 
