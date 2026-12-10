@@ -257,6 +257,12 @@ checks: %{
 }
 ```
 
+## Releasing
+
+Pull requests are squash-merged, so a PR title becomes the commit release-please reads: write it as a Conventional Commit. `feat:` releases a minor, `fix:` and `deps:` a patch, a `BREAKING CHANGE:` footer in the PR body a major; `chore:`, `ci:`, `docs:`, `refactor:` and `test:` release nothing. Dependabot's mix updates are `chore:`, since `mix.lock` never ships with the package.
+
+The Release Please workflow keeps a release pull request open on `main`. Merging it tags `vX.Y.Z` and publishes the GitHub release; the Release workflow then publishes the package to Hex.
+
 ## License
 
 MIT.
