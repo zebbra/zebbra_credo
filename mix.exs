@@ -33,7 +33,7 @@ defmodule ZebbraCredo.MixProject do
       {:credo, "~> 1.7"},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:doctor, "~> 0.23.0", only: [:dev, :test]},
-      {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
+      {:ex_doc, ">= 0.0.0", only: [:dev, :test], runtime: false},
       {:junit_formatter, "~> 3.4", only: :test},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false}
     ]
@@ -47,7 +47,25 @@ defmodule ZebbraCredo.MixProject do
         "deps.audit",
         "format --check-formatted",
         "credo --strict",
-        "doctor"
+        "doctor",
+        # HexDocs publishes these docs, so lint builds them.
+        "docs"
+        # Too slow for lint and precommit; CI runs dialyzer as a step of its own.
+        # "dialyzer"
+      ],
+      # Tests first: the credo step in lint leaves credo's application started, and the test run needs to start it.
+      precommit: [
+        "test",
+        "lint"
+      ]
+    ]
+  end
+
+  def cli do
+    [
+      preferred_envs: [
+        lint: :test,
+        precommit: :test
       ]
     ]
   end
