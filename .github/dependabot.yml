@@ -1,5 +1,7 @@
-# `chore` keeps lockfile bumps out of release-please: mix.lock never ships to consumers.
-# No automatic rebase: comment `@dependabot rebase` on a PR that needs one.
+# Prefixes are Conventional Commits release-please reads: mix is `chore:`, since mix.lock never ships with a Hex package; `ci:` stays out of the changelog.
+# Checks run at a random night time per ecosystem, keeping their CI off the shared runners during the day.
+# No automatic rebase onto main: comment `@dependabot rebase` on a PR that needs one.
+# Security updates ignore schedule, cooldown and every group without `applies-to: security-updates`.
 version: 2
 updates:
   - package-ecosystem: "mix"
@@ -8,10 +10,9 @@ updates:
       default-days: 5
     commit-message:
       prefix: "chore"
-      include: "scope"
     schedule:
       interval: "daily"
-      time: "04:55"
+      time: "06:11"
       timezone: "Europe/Zurich"
     rebase-strategy: "disabled"
     groups:
@@ -29,6 +30,6 @@ updates:
       prefix: "ci"
     schedule:
       interval: "weekly"
-      time: "21:05"
+      time: "03:11"
       timezone: "Europe/Zurich"
     rebase-strategy: "disabled"
