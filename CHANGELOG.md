@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/zebbra/zebbra_credo/compare/v1.2.1...v1.2.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** upgrade erlang to 29.2.1 ([#14](https://github.com/zebbra/zebbra_credo/issues/14)) ([2db7836](https://github.com/zebbra/zebbra_credo/commit/2db78360a11426c0e53239a6f02dd3ea300b14d4))
+
 ## [1.2.1](https://github.com/zebbra/zebbra_credo/compare/v1.2.0...v1.2.1) (2026-12-10)
 
 
